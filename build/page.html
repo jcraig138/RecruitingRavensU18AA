@@ -149,6 +149,17 @@ body {
   .seg button { padding:4px 16px; font-size:14px; }
 }
 </style>
+<script>
+// If anything stops the board from drawing, say so on the page instead of
+// leaving a blank list, so a screenshot shows what went wrong.
+window.addEventListener("error", function (e) {
+  var l = document.getElementById("list");
+  if (l && !l.querySelector(".prow")) {
+    l.innerHTML = '<div style="padding:12px;font-size:14px;">The player list could not load in this browser. Reload the page. If it stays blank, send James a screenshot of this message: <i></i></div>';
+    l.querySelector("i").textContent = (e.message || "unknown error") + (e.lineno ? " (line " + e.lineno + ")" : "");
+  }
+});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -492,6 +503,8 @@ document.getElementById("seg").addEventListener("click", e => {
 });
 
 render();
+// Draw again once everything has loaded if the first pass left the list empty.
+window.addEventListener("load", () => { if (!document.querySelector("#list .prow")) render(); });
 </script>
 </body>
 </html>

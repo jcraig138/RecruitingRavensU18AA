@@ -63,6 +63,9 @@ async function derive(pw) {
 async function open(raw) {
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
   const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(LOCK.iv) }, key, u8(LOCK.ct)));
+  // Swap the page in only once this password page has fully loaded, so the
+  // board's own script never starts while the browser is still busy here.
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
   document.open(); document.write(html); document.close();
 }
 const toB64 = a => btoa(String.fromCharCode(...a));
