@@ -212,6 +212,16 @@ window.addEventListener("error", function (e) {
 
 <script>
 const DATA = __DATA__;
+// Every player needs a unique id for her profile to open on tap. Fill in any
+// that are missing or repeated so one gap in the data cannot lock them all.
+(function () {
+  const seen = {};
+  DATA.players.forEach((p, i) => {
+    let id = p.id == null ? "" : String(p.id);
+    if (!id || seen[id]) id = "p" + i;
+    seen[id] = 1; p.id = id;
+  });
+})();
 
 const SKATER = [["skating","Skating"],["shooting_release","Shooting / release"],["hockey_iq","Hockey IQ"],["compete_level","Compete level"],["off_ice_character","Character / coachability"]];
 const GOALIE = [["skating","Skating"],["lateral_movement","Lateral movement"],["recovery","Recovery"],["tracking","Tracking"],["puck_handling","Puck handling"],["rebound_control","Rebound control"],["off_ice_character","Character / coachability"]];

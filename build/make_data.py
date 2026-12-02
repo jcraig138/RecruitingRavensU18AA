@@ -75,6 +75,8 @@ def player_out(doc):
                             "source": r.get("source") or "", "points": pts})
 
     return {
+        # The page opens a profile by id; without it no name can be tapped open.
+        "id": str(doc.get("id") or p.get("id") or ""),
         "name": p.get("name") or "",
         "jersey_number": p.get("jersey_number"),
         "current_team": p.get("current_team") or "",
